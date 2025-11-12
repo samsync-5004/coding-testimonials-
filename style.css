@@ -1,0 +1,576 @@
+/*
+ * Testimonials Slider - Main Stylesheet
+ * Responsive slider component with smooth transitions
+ */
+
+/* ============================================
+   RESET & GLOBAL STYLES
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lexend Deca', sans-serif;
+  background: linear-gradient(135deg, hsl(240, 32%, 62%) 0%, hsl(240, 38%, 20%) 50%, hsl(240, 18%, 77%) 50%, hsl(240, 18%, 77%) 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: hsl(240, 38%, 20%);
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+
+/* ============================================
+   SLIDER CONTAINER
+   ============================================ */
+
+.slider {
+  width: 100%;
+  max-width: 1440px;
+}
+
+.slider__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+
+/* ============================================
+   IMAGE SECTION
+   ============================================ */
+
+.slider__image-section {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 540 / 540;
+  background: hsl(240, 18%, 77%);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.pattern-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonial-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.pattern-curve {
+  position: absolute;
+  bottom: -1px;
+  right: 0;
+  z-index: 3;
+  height: auto;
+  width: auto;
+}
+
+
+/* ============================================
+   SLIDER CONTROLS
+   ============================================ */
+
+.slider__controls {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1rem;
+  z-index: 10;
+}
+
+.control-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn:hover {
+  background: hsl(240, 18%, 77%);
+  transform: scale(1.05);
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+.control-btn img {
+  width: 12px;
+  height: 12px;
+}
+
+
+/* ============================================
+   CONTENT SECTION
+   ============================================ */
+
+.slider__content-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 2rem;
+}
+
+.quotes-icon {
+  width: 70px;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.quote {
+  font-size: 2rem;
+  line-height: 1.5;
+  color: hsl(240, 38%, 20%);
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+
+/* ============================================
+   AUTHOR INFO
+   ============================================ */
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.author-name {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: hsl(240, 38%, 20%);
+  letter-spacing: 1px;
+}
+
+.author-title {
+  font-size: 1rem;
+  color: hsl(240, 38%, 20%);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+
+/* ============================================
+   DOT NAVIGATION
+   ============================================ */
+
+.slider__dots {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: hsl(240, 18%, 77%);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.dot:hover {
+  background: hsl(240, 38%, 20%);
+  opacity: 0.7;
+}
+
+.dot--active {
+  background: hsl(240, 38%, 20%);
+  width: 32px;
+  border-radius: 6px;
+}
+
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.quote,
+.author-info {
+  animation: fadeIn 0.5s ease;
+}
+
+
+/* ============================================
+   RESPONSIVE - TABLET & SMALL DESKTOP
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .slider__container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .quote {
+    font-size: 1.5rem;
+  }
+
+  .author-name {
+    font-size: 1.5rem;
+  }
+
+  .slider__content-section {
+    padding: 0;
+  }
+}
+
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+
+  .slider__image-section {
+    justify-content: center;
+  }
+
+  .image-wrapper {
+    aspect-ratio: 375 / 375;
+    max-width: 375px;
+  }
+
+  .slider__controls {
+    bottom: 1.5rem;
+  }
+
+  .control-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .quote {
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .author-name {
+    font-size: 1.25rem;
+  }
+
+  .author-title {
+    font-size: 0.875rem;
+  }
+
+  .quotes-icon {
+    width: 50px;
+  }
+}
+
+
+/* ============================================
+   RESPONSIVE - MOBILE
+   ============================================ */
+
+@media (max-width: 480px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  .slider__container {
+    gap: 1.5rem;
+  }
+
+  .image-wrapper {
+    aspect-ratio: 1 / 1;
+  }
+
+  .quote {
+    font-size: 1.125rem;
+  }
+
+  .author-name {
+    font-size: 1.125rem;
+  }
+
+  .slider__content-section {
+    gap: 1.5rem;
+  }
+
+  .slider__dots {
+    gap: 0.5rem;
+  }
+}
+
+/* Slider Controls */
+.slider__controls {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  display: flex;
+  gap: 1rem;
+  z-index: 10;
+  transform: translateX(-50%);
+  left: 50%;
+}
+
+.control-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn:hover {
+  background: hsl(240, 18%, 77%);
+  transform: scale(1.05);
+}
+
+.control-btn:active {
+  transform: scale(0.95);
+}
+
+.control-btn img {
+  width: 12px;
+  height: 12px;
+}
+
+/* ========================================
+   CONTENT SECTION (RIGHT SIDE)
+   ======================================== */
+
+.slider__content-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 2rem;
+}
+
+.quotes-icon {
+  width: 70px;
+  height: auto;
+  margin-bottom: 0.5rem;
+}
+
+.quote {
+  font-size: 2rem;
+  line-height: 1.5;
+  color: hsl(240, 38%, 20%);
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+
+/* Author Information */
+.author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.author-name {
+  font-family: 'Big Shoulders Display', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: hsla(240, 43%, 99%, 0.76);
+  letter-spacing: 1px;
+}
+
+.author-title {
+  font-size: 1rem;
+  color: hsl(240, 38%, 20%);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+/* Dot Navigation */
+.slider__dots {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: hsl(240, 18%, 77%);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.dot:hover {
+  background: hsl(240, 38%, 20%);
+  opacity: 0.7;
+}
+
+.dot--active {
+  background: hsl(240, 38%, 20%);
+  width: 32px;
+  border-radius: 6px;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.quote,
+.author-info {
+  animation: fadeIn 0.5s ease;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 1024px) {
+  .slider__container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .quote {
+    font-size: 1.5rem;
+  }
+
+  .author-name {
+    font-size: 1.5rem;
+  }
+
+  .slider__content-section {
+    padding: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+
+  .slider__image-section {
+    justify-content: center;
+  }
+
+  .image-wrapper {
+    aspect-ratio: 375 / 375;
+    max-width: 375px;
+  }
+
+  .slider__controls {
+    bottom: 1.5rem;
+  }
+
+  .control-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .quote {
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+
+  .author-name {
+    font-size: 1.25rem;
+  }
+
+  .author-title {
+    font-size: 0.875rem;
+  }
+
+  .quotes-icon {
+    width: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  .slider__container {
+    gap: 1.5rem;
+  }
+
+  .image-wrapper {
+    aspect-ratio: 1 / 1;
+  }
+
+  .quote {
+    font-size: 1.125rem;
+  }
+
+  .author-name {
+    font-size: 1.125rem;
+  }
+
+  .slider__content-section {
+    gap: 1.5rem;
+  }
+
+  .slider__dots {
+    gap: 0.5rem;
+  }
+}

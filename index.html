@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Coding bootcamp testimonials slider">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  
+  <title>Frontend Mentor | Coding Bootcamp Testimonials Slider</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Lexend+Deca:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <main class="slider">
+    <div class="slider__container">
+      
+      <!-- Image section with navigation -->
+      <div class="slider__image-section">
+        <div class="image-wrapper">
+          <img src="./images/pattern-bg.svg" alt="" class="pattern-bg" aria-hidden="true">
+          <img id="sliderImage" src="./images/image-tanya.jpg" alt="Testimonial author" class="testimonial-image">
+          <img src="./images/pattern-curve.svg" alt="" class="pattern-curve" aria-hidden="true">
+        </div>
+        
+        <div class="slider__controls">
+          <button class="control-btn control-btn--prev" id="prevBtn" aria-label="Previous testimonial">
+            <img src="./images/icon-prev.svg" alt="">
+          </button>
+          <button class="control-btn control-btn--next" id="nextBtn" aria-label="Next testimonial">
+            <img src="./images/icon-next.svg" alt="">
+          </button>
+        </div>
+      </div>
+
+      <!-- Testimonial content section -->
+      <div class="slider__content-section">
+        <img src="./images/pattern-quotes.svg" alt="" class="quotes-icon" aria-hidden="true">
+        
+        <blockquote class="quote" id="quoteText">
+          "I've been interested in coding for a while but never taken the jump, until now. I couldn't recommend this course enough. I'm now in the job of my dreams and so excited about the future."
+        </blockquote>
+
+        <div class="author-info">
+          <p class="author-name" id="authorName">Tanya Sinclair</p>
+          <p class="author-title" id="authorTitle">UX Engineer</p>
+        </div>
+
+        <div class="slider__dots">
+          <button class="dot dot--active" data-index="0" aria-label="Go to testimonial 1" aria-current="true"></button>
+          <button class="dot" data-index="1" aria-label="Go to testimonial 2"></button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
